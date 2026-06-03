@@ -13,3 +13,5 @@ Imports:
     Kendall,
     openxlsx,
     trend
+URL: https://github.com/HaasHen/rwMK
+BugReports: https://github.com/HaasHen/rwMK/issues
