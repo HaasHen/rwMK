@@ -1,20 +1,33 @@
 #' Rolling Window Mann-Kendall Test
 #'
 #' Applies the Mann-Kendall test and Sen's slope estimator to overlapping
-#' rolling windows of a time series.
+#' rolling windows of a hydrological or environmental time series.
 #'
 #' @param data A data frame containing year and value columns.
 #' @param year_col Name of the year column as a string.
 #' @param value_col Name of the variable column as a string.
 #' @param window Window length in years. Default is 30.
 #' @param step Step size between rolling windows. Default is 1.
-#' @param alpha Significance level. Default is 0.05.
+#' @param alpha Significance level used to classify trends. Default is 0.05.
 #'
-#' @return A data frame with start year, end year, MK Z statistic, p-value,
-#' Sen's slope, and trend classification.
+#' @return A data frame containing the start year, end year, window label,
+#' Mann-Kendall Z statistic, p-value, Sen's slope, and trend classification.
+#'
+#' @examples
+#' data <- data.frame(
+#'   Year = 1980:2020,
+#'   Flow = rnorm(41, mean = 500, sd = 100)
+#' )
+#'
+#' results <- rw_mk(data, year_col = "Year", value_col = "Flow", window = 20)
+#' head(results)
 #'
 #' @export
 rw_mk <- function(data, year_col, value_col, window = 30, step = 1, alpha = 0.05) {
+
+  if (!is.data.frame(data)) {
+    stop("data must be a data frame.")
+  }
 
   if (!year_col %in% names(data)) {
     stop("year_col not found in data.")
@@ -35,9 +48,23 @@ rw_mk <- function(data, year_col, value_col, window = 30, step = 1, alpha = 0.05
     stop("value_col must be numeric.")
   }
 
-  start_years <- seq(min(years, na.rm = TRUE),
-                     max(years, na.rm = TRUE) - window + 1,
-                     by = step)
+  if (window < 2) {
+    stop("window must be at least 2.")
+  }
+
+  if (step < 1) {
+    stop("step must be at least 1.")
+  }
+
+  if (window > length(unique(years))) {
+    stop("window is longer than the available time series.")
+  }
+
+  start_years <- seq(
+    from = min(years, na.rm = TRUE),
+    to = max(years, na.rm = TRUE) - window + 1,
+    by = step
+  )
 
   results <- lapply(start_years, function(start_year) {
 
@@ -65,15 +92,6 @@ rw_mk <- function(data, year_col, value_col, window = 30, step = 1, alpha = 0.05
     p_value <- as.numeric(mk_result$p.value)
     sen_slope <- as.numeric(sen_result$estimate)
 
-    trend_class <- ifelse(
-      is.na(p_value),
-      NA_character_,
-      ifelse(
-        p_value <= alpha & sen_slope > 0, "Increasing",
-        ifelse(p_value <= alpha & sen_slope < 0, "Decreasing", "No trend")
-      )
-    )
-
     data.frame(
       start_year = start_year,
       end_year = end_year,
@@ -81,12 +99,16 @@ rw_mk <- function(data, year_col, value_col, window = 30, step = 1, alpha = 0.05
       mk_z = mk_z,
       p_value = p_value,
       sen_slope = sen_slope,
-      trend = trend_class
+      trend = classify_trend(p_value, sen_slope, alpha)
     )
   })
 
-  do.call(rbind, results)
+  results <- do.call(rbind, results)
+
+  attr(results, "window") <- window
+  attr(results, "step") <- step
+  attr(results, "alpha") <- alpha
+  attr(results, "value_col") <- value_col
+
+  results
 }
-usethis::use_git()
-usethis::use_github()
-devtools::install_github("HaasHen/rwMK")

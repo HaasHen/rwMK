@@ -17,13 +17,23 @@ rw_mk(data, year_col, value_col, window = 30, step = 1, alpha = 0.05)
 
 \item{step}{Step size between rolling windows. Default is 1.}
 
-\item{alpha}{Significance level. Default is 0.05.}
+\item{alpha}{Significance level used to classify trends. Default is 0.05.}
 }
 \value{
-A data frame with start year, end year, MK Z statistic, p-value,
-Sen's slope, and trend classification.
+A data frame containing the start year, end year, window label,
+Mann-Kendall Z statistic, p-value, Sen's slope, and trend classification.
 }
 \description{
 Applies the Mann-Kendall test and Sen's slope estimator to overlapping
-rolling windows of a time series.
+rolling windows of a hydrological or environmental time series.
+}
+\examples{
+data <- data.frame(
+  Year = 1980:2020,
+  Flow = rnorm(41, mean = 500, sd = 100)
+)
+
+results <- rw_mk(data, year_col = "Year", value_col = "Flow", window = 20)
+head(results)
+
 }

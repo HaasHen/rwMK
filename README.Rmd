@@ -1,6 +1,6 @@
 ---
-output: github_document
----
+
+## output: github_document
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
@@ -11,44 +11,108 @@ knitr::opts_chunk$set(
   fig.path = "man/figures/README-",
   out.width = "100%"
 )
+
+library(rwMK)
 ```
 
 # rwMK
 
-<!-- badges: start -->
-<!-- badges: end -->
+The **rwMK** package implements the **Rolling Window Mann-Kendall (RW-MK)** framework for detecting evolving trends ("trends within trends") in hydrological and environmental time series.
 
-The goal of rwMK is to ...
+Unlike traditional Mann-Kendall analyses that estimate a single trend over an entire record, RW-MK applies the Mann-Kendall test and Sen's slope estimator to a sequence of overlapping windows. This approach provides a continuous assessment of trend direction, magnitude, and significance through time, allowing users to identify emerging trends, trend reversals, and multi-decadal variability.
+
+## Features
+
+* Rolling Mann-Kendall trend analysis
+* Rolling Sen's slope estimation
+* User-defined window lengths
+* User-defined overlap intervals
+* Whole-period trend analysis
+* Publication-ready visualizations
+* Built-in example dataset
 
 ## Installation
 
-You can install the development version of rwMK like so:
+Install the development version from GitHub:
 
-``` r
-# FILL THIS IN! HOW CAN PEOPLE INSTALL YOUR DEV PACKAGE?
+```r
+install.packages("remotes")
+
+remotes::install_github("HaasHen/rwMK")
 ```
 
-## Example
+## Example Dataset
 
-This is a basic example which shows you how to solve a common problem:
+The package includes an annual streamflow dataset:
 
-```{r example}
-library(rwMK)
-## basic example code
+```{r}
+data(claiborne_flow)
+
+head(claiborne_flow)
 ```
 
-What is special about using `README.Rmd` instead of just `README.md`? You can include R chunks like so:
+## Rolling Window Mann-Kendall Analysis
 
-```{r cars}
-summary(cars)
+```{r}
+results <- rw_mk(
+  data = claiborne_flow,
+  year_col = "Year",
+  value_col = "Flow",
+  window = 20,
+  step = 1
+)
+
+head(results)
 ```
 
-You'll still need to render `README.Rmd` regularly, to keep `README.md` up-to-date. `devtools::build_readme()` is handy for this.
+## Whole-Period Trend
 
-You can also embed plots, for example:
+```{r}
+whole <- whole_mk(
+  data = claiborne_flow,
+  value_col = "Flow"
+)
 
-```{r pressure, echo = FALSE}
-plot(pressure)
+whole
 ```
 
-In that case, don't forget to commit and push the resulting figure files, so they display on GitHub and CRAN.
+## Plot Rolling Mann-Kendall Results
+
+```{r, fig.height=5, fig.width=8}
+plot_rw_mk(results)
+```
+
+## Plot Rolling Sen's Slope
+
+```{r, fig.height=5, fig.width=8}
+plot_rw_sen(results)
+```
+
+## Dual-Axis Visualization
+
+```{r, fig.height=5, fig.width=8}
+plot_rw_dual(
+  results,
+  whole_z = whole$mk_z
+)
+```
+
+## Scientific Background
+
+The Rolling Window Mann-Kendall (RW-MK) framework was developed to identify evolving hydrological trends that may not be detectable using conventional trend analyses applied to an entire record. By repeatedly applying the Mann-Kendall test and Sen's slope estimator to overlapping windows, RW-MK enables the detection of trend emergence, weakening, strengthening, and reversal.
+
+The method is particularly useful for evaluating hydrological responses to climate variability, climate change, land-use change, water management interventions, and other non-stationary drivers.
+
+## Citation
+
+If you use **rwMK** in a publication, please cite:
+
+Haas, H., et al. (under review).
+
+*Rolling Window Mann-Kendall (RW-MK): Detecting Trends Within Trends in Hydrological Time Series.*
+
+Journal of Hydrology.
+
+## License
+
+MIT License.

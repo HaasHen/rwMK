@@ -2,18 +2,27 @@
 % Please edit documentation in R/plot_rw_mk.R
 \name{plot_rw_mk}
 \alias{plot_rw_mk}
-\title{Plot Rolling Window Mann-Kendall Results}
+\title{Plot Rolling Window Mann-Kendall Z Scores}
 \usage{
-plot_rw_mk(results, title = "Rolling Window Mann-Kendall Results")
+plot_rw_mk(
+  results,
+  title = "Rolling Window Mann-Kendall Results",
+  show_90 = TRUE,
+  show_95 = TRUE
+)
 }
 \arguments{
 \item{results}{Output from rw_mk().}
 
 \item{title}{Plot title.}
+
+\item{show_90}{Logical. If TRUE, show 90 percent significance thresholds.}
+
+\item{show_95}{Logical. If TRUE, show 95 percent significance thresholds.}
 }
 \value{
 A ggplot object.
 }
 \description{
-Plot Rolling Window Mann-Kendall Results
+Plot Rolling Window Mann-Kendall Z Scores
 }
