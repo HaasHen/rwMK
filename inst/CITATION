@@ -1,13 +1,16 @@
 bibentry(
-  bibtype = "Manual",
-  title = "rwMK: Rolling Window Mann-Kendall Trend Analysis",
+  bibtype = "Article",
+  title = "Ecohydrological trend detection in the Mobile Bay Watershed-AL using a rolling window Mann-Kendall test",
   author = c(
     person("Henrique", "Haas"),
-    person("Musa", "Eşit"),
+    person("Musa", "Esit"),
     person("Latif", "Kalin"),
     person("John", "Lehrter")
   ),
+  journal = "Journal of Hydrology",
   year = "2026",
-  note = "R package version 0.1.0",
-  url = "https://github.com/HaasHen/rwMK"
+  volume = "678",
+  pages = "136056",
+  doi = "10.1016/j.jhydrol.2026.136056",
+  url = "https://doi.org/10.1016/j.jhydrol.2026.136056"
 )

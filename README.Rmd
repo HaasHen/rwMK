@@ -130,13 +130,9 @@ RW-MK is not intended to replace existing methods. Instead, it provides a comple
 
 ## Citation
 
-If you use **rwMK** in a publication, please cite:
+If you use **rwMK** in research or publications, please cite:
 
-Haas, H., et al. (under review).
-
-*Ecohydrological Trend Detection in the Mobile Bay Watershed-AL Using a Rolling Window Mann-Kendall Test*
-
-Journal of Hydrology.
+Haas, H., Esit, M., Kalin, L., Lehrter, J., 2026. *Ecohydrological trend detection in the Mobile Bay Watershed-AL using a rolling window Mann-Kendall test*. **Journal of Hydrology**, 678, 136056. <https://doi.org/10.1016/j.jhydrol.2026.136056>
 
 ## License
 
