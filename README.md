@@ -114,64 +114,6 @@ plot_rw_dual(
 
 <img src="man/figures/README-unnamed-chunk-7-1.png" width="100%" />
 
-## Using Your Own Data
-
-Users can apply RW-MK to any time series stored in a CSV file. The dataset must contain:
-
-- A year column
-- A numeric variable column
-
-Example CSV format:
-
-| Year | Flow |
-|------|------|
-| 1980 | 1162.64 |
-| 1981 | 515.34 |
-| 1982 | 1046.97 |
-
-Read the data:
-
-```r
-my_data <- read.csv("my_streamflow.csv")
-
-head(my_data)
-```
-
-Apply RW-MK:
-
-```r
-results <- rw_mk(
-  data = my_data,
-  year_col = "Year",
-  value_col = "Flow",
-  window = 30,
-  step = 1
-)
-```
-
-Visualize results:
-
-```r
-plot_rw_mk(results)
-```
-
-### Data with dates
-
-If your dataset contains dates rather than years:
-
-```r
-my_data <- read.csv("my_streamflow.csv")
-
-my_data$Date <- as.Date(my_data$Date)
-
-my_data$Year <- as.numeric(format(my_data$Date,"%Y"))
-
-results <- rw_mk(
-  data = my_data,
-  year_col = "Year",
-  value_col = "Flow"
-)
-```
 ## Scientific Background
 
 The Rolling Window Mann-Kendall (RW-MK) framework was developed to
